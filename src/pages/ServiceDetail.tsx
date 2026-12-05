@@ -8,6 +8,8 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectVideoDialog } from "@/components/projects/ProjectVideoDialog";
 import { serviceDetails, ServiceSlug } from "@/data/service-details";
 import { projects } from "@/data/projects";
+import { getVenturesForService } from "@/data/ventures";
+import { VentureSpotlight } from "@/components/ventures/VentureSpotlight";
 import websiteImage from "@/assets/illustrations/services-hero.webp";
 import erpImage from "@/assets/illustrations/connected-erp-hero.webp";
 import appImage from "@/assets/illustrations/projects-hero.webp";
@@ -53,6 +55,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           </div>
         </div>
       </section>
+      {getVenturesForService(slug).map(venture => <VentureSpotlight key={venture.slug} venture={venture} />)}
       <section className="py-16 lg:py-24 bg-secondary/30">
         <div className="container mx-auto px-4 lg:px-8">
           <h2 className="text-3xl font-bold text-heading mb-4">{service.projectHeading}</h2>

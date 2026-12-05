@@ -12,6 +12,8 @@ import NotFound from "./pages/NotFound";
 import { HelmetProvider } from "react-helmet-async";
 import { PageSeo } from "@/components/seo/PageSeo";
 import ServiceDetail from "./pages/ServiceDetail";
+import VentureDetail from "./pages/VentureDetail";
+import { ventures } from "@/data/ventures";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +34,7 @@ const App = () => (
           <Route path="/website-development-ethiopia" element={<ServiceDetail slug="website-development-ethiopia" />} />
           <Route path="/erp-development-ethiopia" element={<ServiceDetail slug="erp-development-ethiopia" />} />
           <Route path="/mobile-app-development-ethiopia" element={<ServiceDetail slug="mobile-app-development-ethiopia" />} />
+          {ventures.map(venture => <Route key={venture.slug} path={venture.path} element={<VentureDetail slug={venture.slug} />} />)}
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,4 +1,5 @@
-import { Check, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionEyebrow } from "@/components/ui/section-eyebrow";
 import { ventures } from "@/data/ventures";
@@ -40,9 +41,9 @@ export function VenturesSection() {
               <p className="mb-5 text-sm font-semibold leading-7 text-heading">{venture.highlight}</p>
               <ul className="mb-7 grid gap-2 sm:grid-cols-2">
                 {venture.features.map((feature) => (
-                  <li key={feature} className="project-description flex items-center gap-2 text-sm">
+                  <li key={feature.title} className="project-description flex items-center gap-2 text-sm">
                     <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    {feature}
+                    {feature.title}
                   </li>
                 ))}
               </ul>
@@ -52,6 +53,12 @@ export function VenturesSection() {
                   <ExternalLink className="ml-2 h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               </Button>
+              <p className="mt-5">
+                <Link to={venture.path} className="project-action inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
+                  Read the {venture.shortName} case study
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </p>
             </div>
           </article>
         ))}

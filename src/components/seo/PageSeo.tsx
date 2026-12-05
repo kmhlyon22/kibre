@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { getPageSeo, ORGANIZATION_ID, SITE_URL } from "@/data/seo";
 import { serviceDetails, ServiceSlug } from "@/data/service-details";
+import { getVentureByPath } from "@/data/ventures";
 
 export function PageSeo() {
   const { pathname } = useLocation();
@@ -9,6 +10,7 @@ export function PageSeo() {
   const slug = page.path.slice(1);
   const service = Object.prototype.hasOwnProperty.call(serviceDetails, slug)
     ? serviceDetails[slug as ServiceSlug] : undefined;
+  const venture = getVentureByPath(page.path);
   const schema = page.indexable ? {
     "@context": "https://schema.org",
     "@graph": [
@@ -26,7 +28,7 @@ export function PageSeo() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: service?.title ?? page.title.split(" | ")[0], item: page.canonical },
+          { "@type": "ListItem", position: 2, name: service?.title ?? venture?.name ?? page.title.split(" | ")[0], item: page.canonical },
         ],
       }]),
       ...(service ? [{
@@ -41,6 +43,18 @@ export function PageSeo() {
           { "@type": "City", name: "Addis Ababa" },
         ],
         url: page.canonical,
+      }] : []),
+      ...(venture ? [{
+        "@type": "SoftwareApplication",
+        "@id": `${page.canonical}#product`,
+        name: venture.name,
+        applicationCategory: "BusinessApplication",
+        description: venture.intro,
+        url: venture.url,
+        image: venture.image.startsWith("http") ? venture.image : `${SITE_URL}${venture.image}`,
+        creator: { "@id": ORGANIZATION_ID },
+        publisher: { "@id": ORGANIZATION_ID },
+        mainEntityOfPage: { "@id": `${page.canonical}#webpage` },
       }] : []),
     ],
   } : undefined;

@@ -34,6 +34,10 @@ export const seoPages = {
     title: "Mobile App Development in Ethiopia & Addis Ababa | United Tech",
     description: "Android and web application development in Addis Ababa, Ethiopia. Build secure, usable applications tailored to your customers and business workflows.",
   },
+  "/ventures/alula-gym-management-system": {
+    title: "ALULA Gym Management System in Ethiopia | United Tech",
+    description: "ALULA is United Tech Ethiopia's gym management system: biometric check-in, POS, inventory and automated memberships, running 3 MTM Muaythai Gym branches in Addis Ababa.",
+  },
 } as const;
 
 export type SeoPath = keyof typeof seoPages;
