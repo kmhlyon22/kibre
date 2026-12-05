@@ -9,6 +9,7 @@ import projectsHeroImage from "@/assets/illustrations/projects-hero.webp";
 import { FloatingTechElements } from "@/components/ui/floating-tech-elements";
 // Import project thumbnails
 import { projects } from "@/data/projects";
+import { VenturesSection } from "@/components/ventures/VenturesSection";
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
@@ -58,6 +59,8 @@ export default function Projects() {
           </div>
         </div>
       </section>
+
+      <VenturesSection />
 
       {/* Projects Grid */}
       <section className="py-20 lg:py-28 bg-background">

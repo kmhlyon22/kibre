@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, MessageCircle, MapPin } from "lucide-react";
 import logo from "@/assets/united-tech-logo.webp";
+import { ventures } from "@/data/ventures";
 import worldMap from "@/assets/illustrations/world-map-golden.webp";
 
 const navigation = {
@@ -32,7 +33,7 @@ export function Footer() {
         />
       </div>
       <div className="relative container mx-auto px-4 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
@@ -82,6 +83,25 @@ export function Footer() {
             </ul>
           </div>
 
+          {/* Ventures */}
+          <div>
+            <h3 className="font-semibold mb-4 text-primary-foreground">Ventures</h3>
+            <ul className="space-y-3">
+              {ventures.map((venture) => (
+                <li key={venture.url}>
+                  <a
+                    href={venture.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                  >
+                    {venture.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Contact */}
           <div>
             <h3 className="font-semibold mb-4 text-primary-foreground">Get in Touch</h3>
@@ -89,9 +109,9 @@ export function Footer() {
               <li>
                 <a
                   href="mailto:unitedtechnologieseth@gmail.com"
-                  className="flex items-center gap-2 text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                  className="flex items-center gap-2 break-all text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4 shrink-0" />
                   unitedtechnologieseth@gmail.com
                 </a>
               </li>
