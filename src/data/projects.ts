@@ -11,7 +11,6 @@ import img9 from "@/assets/projects/portfolio/united-construction.jpg.asset.json
 import img10 from "@/assets/projects/portfolio/mr-mrs-churros.jpg.asset.json";
 import img11 from "@/assets/projects/portfolio/yonas-chercher.jpg.asset.json";
 import img12 from "@/assets/projects/portfolio/afro-tattoo-dJ.jpg.asset.json";
-import img13 from "@/assets/projects/portfolio/united-tech.jpg.asset.json";
 import img14 from "@/assets/projects/portfolio/amen-car.jpg.asset.json";
 import img15 from "@/assets/projects/portfolio/fiandimo.jpg.asset.json";
 import img16 from "@/assets/projects/portfolio/kmg-website.jpg.asset.json";
@@ -34,7 +33,6 @@ export const projects: Project[] = [
   {"id": 11, "title": "Mr & Mrs Churros", "category": "Restaurant Website", "description": "A visually engaging website designed for a restaurant and food business.", "link": "https://speedster-glow.lovable.app", "screenrecording": "/recordings/churros.mp4", "thumbnail": img10.url},
   {"id": 12, "title": "Yonas Cher Cher Restaurant", "category": "Restaurant Website", "description": "A restaurant website designed to showcase the brand, menu, services, and customer experience.", "link": "https://yonaschercher.et", "screenrecording": "/recordings/yonas-chercher.mp4", "thumbnail": img11.url},
   {"id": 13, "title": "Afro Tattoo Studio", "category": "Creative Business Website", "description": "A modern website created for a tattoo studio to showcase artwork, services, and the brand.", "link": "https://afrotattoo.com", "thumbnail": img12.url},
-  {"id": 14, "title": "United Tech Ethiopia", "category": "Corporate / Tech Company Website", "description": "A corporate website for a technology company offering ERP systems, website development and mobile apps.", "thumbnail": img13.url},
   {"id": 15, "title": "Amen Car Dealership", "category": "Automotive Website", "description": "A website developed for a car dealership to showcase available vehicles and services.", "screenrecording": "/recordings/amen.mp4", "thumbnail": img14.url},
   {"id": 16, "title": "Fiandimo Aqua Drill", "category": "Corporate / Engineering Website", "description": "A professional website created for a water drilling and engineering company.", "screenrecording": "/recordings/fiandimo.mp4", "thumbnail": img15.url},
   {"id": 17, "title": "KMG Engineering", "category": "Engineering Website", "description": "A professional digital presence created for an engineering company.", "link": "https://kmgelectricalandsanitary.com", "thumbnail": img16.url},
