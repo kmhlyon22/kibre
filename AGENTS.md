@@ -1,4 +1,5 @@
 # Architecture rules
+- Reference optimized hero and footer media through asset pointers; keep the static hero preload URL identical to the rendered image URL to avoid duplicate downloads.
 - Use the shared business-statistics data for completed-project totals; portfolio length represents showcased work, not the business total.
 - Use one shared project-card component on Home and Projects so presentation and project actions remain consistent.
 - Keep page-specific banner styling separate from shared hero styling to avoid changing other pages unintentionally.

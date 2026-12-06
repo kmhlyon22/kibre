@@ -3,7 +3,7 @@ import { Mail, MessageCircle, MapPin } from "lucide-react";
 import logo from "@/assets/united-tech-logo.webp";
 import { ventures } from "@/data/ventures";
 import { completedProjects } from "@/data/business-stats";
-import worldMap from "@/assets/illustrations/world-map-golden.webp";
+import worldMap from "@/assets/illustrations/world-map-golden-optimized.webp.asset.json";
 
 const navigation = {
   main: [
@@ -25,9 +25,10 @@ export function Footer() {
       {/* Golden world map background */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
         <img
-          src={worldMap}
+          src={worldMap.url}
           alt=""
           loading="lazy"
+          decoding="async"
           width={1920}
           height={1024}
           className="w-full max-w-5xl object-contain opacity-25"

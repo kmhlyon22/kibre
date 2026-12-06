@@ -13,10 +13,10 @@ import { projects } from "@/data/projects";
 import { getVenturesForService } from "@/data/ventures";
 import { VentureSpotlight } from "@/components/ventures/VentureSpotlight";
 import websiteImage from "@/assets/illustrations/services-hero.webp";
-import erpImage from "@/assets/illustrations/connected-erp-hero.webp";
+import erpImage from "@/assets/illustrations/connected-erp-hero-optimized.webp.asset.json";
 import appImage from "@/assets/illustrations/projects-hero.webp";
 
-const images = { websites: websiteImage, erp: erpImage, apps: appImage };
+const images = { websites: websiteImage, erp: erpImage.url, apps: appImage };
 
 export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
