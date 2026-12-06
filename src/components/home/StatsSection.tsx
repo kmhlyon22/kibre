@@ -1,5 +1,7 @@
+export const completedProjects = 30;
+
 const stats = [
-  { value: "20+", label: "Projects Completed" },
+  { value: `${completedProjects}+`, label: "Projects Completed" },
   { value: "100%", label: "Client Satisfaction" },
 ];
 
