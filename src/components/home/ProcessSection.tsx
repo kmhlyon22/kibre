@@ -1,8 +1,6 @@
 import { SectionEyebrow } from "@/components/ui/section-eyebrow";
 import { Headphones, PenTool, Code, LifeBuoy } from "lucide-react";
 import { FloatingTechElements } from "@/components/ui/floating-tech-elements";
-import workflowIllustration from "@/assets/illustrations/workflow-isometric.webp";
-import { useState, useRef } from "react";
 
 const steps = [
   {
@@ -28,22 +26,8 @@ const steps = [
 ];
 
 export function ProcessSection() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
-    const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
-    setMousePosition({ x: x * 15, y: y * 15 });
-  };
-
   return (
     <section 
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setMousePosition({ x: 0, y: 0 })}
       className="relative py-20 lg:py-28 bg-secondary/30 overflow-hidden"
     >
       {/* Floating Tech Elements - visible on all screens */}
@@ -62,7 +46,7 @@ export function ProcessSection() {
         </div>
 
         {/* Process Steps */}
-        <div className="grid md:grid-cols-4 gap-8 mb-16">
+        <div className="grid md:grid-cols-4 gap-8">
           {steps.map((step, index) => (
             <div 
               key={step.title} 
@@ -97,26 +81,6 @@ export function ProcessSection() {
           ))}
         </div>
 
-        {/* Isometric Illustration - now visible on all screens */}
-        <div className="flex justify-center animate-fade-in mt-8 lg:mt-0" style={{ animationDelay: "0.5s" }}>
-          <div 
-            className="relative group"
-            style={{
-              
-              transition: 'transform 0.3s ease-out'
-            }}
-          >
-            
-            {/* Illustration with white fade edges */}
-            <div className="relative">
-              <img loading="lazy" decoding="async" 
-                src={workflowIllustration} 
-                alt="Tech workflow process illustration showing connected systems and collaboration" 
-                className="relative max-w-xs sm:max-w-sm md:max-w-lg lg:max-w-2xl w-full transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

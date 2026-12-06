@@ -3,8 +3,10 @@ import { SectionEyebrow } from "@/components/ui/section-eyebrow";
 import afroTattooLogo from "@/assets/clients/afro-tattoo-logo.webp";
 import honeyBadgerLogo from "@/assets/clients/honey-badger-logo-new.webp";
 import kmgLogo from "@/assets/clients/kmg-logo.webp";
+import unitedConstructionReview from "@/assets/reviews/united-construction-review.png.asset.json";
 
 const MAPS_URL = "https://maps.app.goo.gl/aChkWngdQGw49bRq9";
+export const googleReviewCount = 25;
 
 const reviews = [
   { name: "Kaleab Solomon", role: "Owner, Afro Tattoo Studio", logo: afroTattooLogo, text: "As the owner of Afro Tattoo Studio in Addis Ababa, I cannot highly recommend Kibreab and the United Tech team enough. They built a top-notch, visually stunning website for us with incredible SEO performance." },
@@ -22,7 +24,7 @@ export function ReviewsSection() {
           <div className="flex items-center justify-center gap-2 text-muted-foreground">
             <div className="flex">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />)}</div>
             <span className="font-semibold text-heading">5.0</span>
-            <span>· 14 Google reviews</span>
+            <span>· {googleReviewCount} Google reviews</span>
           </div>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
@@ -41,6 +43,17 @@ export function ReviewsSection() {
             </div>
           ))}
         </div>
+        <figure className="max-w-2xl mx-auto mt-8 overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+          <img
+            src={unitedConstructionReview.url}
+            alt="United Construction five-star Google review: As United construction team, we would like to give our heartfelt appreciation to the united tech team for developing and indexing a quality website for our company!"
+            width={754}
+            height={436}
+            loading="lazy"
+            decoding="async"
+            className="block w-full h-auto"
+          />
+        </figure>
         <div className="text-center mt-10">
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">See all reviews on Google →</a>
         </div>
