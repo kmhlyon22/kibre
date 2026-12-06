@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { SectionEyebrow } from "@/components/ui/section-eyebrow";
@@ -89,7 +89,7 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           <h2 className="text-3xl font-bold text-heading mb-5">Plan your project with our Addis Ababa team</h2>
           <p className="text-lg text-muted-foreground leading-relaxed mb-8">{service.scope}</p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild variant="hero"><Link to="/contact">Get a Free Consultation<ArrowRight className="w-4 h-4" /></Link></Button>
+            <Button asChild variant="hero"><a href="tel:+251911517680"><Phone className="w-4 h-4 animate-phone-vibrate motion-reduce:animate-none" />Call Us</a></Button>
             <Button asChild variant="outline"><Link to="/projects">View All Projects</Link></Button>
           </div>
           <nav aria-label="Related services" className="mt-10 flex flex-wrap gap-x-6 gap-y-3">

@@ -1,7 +1,7 @@
 import { SectionEyebrow } from "@/components/ui/section-eyebrow";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { Phone } from "lucide-react";
 
 export function CTASection() {
   return (
@@ -18,9 +18,9 @@ export function CTASection() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild variant="hero" size="xl">
-              <a href="https://united_kmh.t.me" target="_blank" rel="noopener noreferrer">
-                Get a Free Consultation
-                <ArrowRight className="w-5 h-5" />
+              <a href="tel:+251911517680">
+                <Phone className="w-5 h-5 animate-phone-vibrate motion-reduce:animate-none" />
+                Call Us
               </a>
             </Button>
             <Button asChild variant="heroOutline" size="xl">

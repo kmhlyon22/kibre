@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/united-tech-logo.webp";
@@ -48,7 +48,7 @@ export function Header() {
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button asChild variant="hero">
-              <Link to="/contact">Get a Free Consultation</Link>
+              <a href="tel:+251911517680"><Phone className="w-4 h-4 animate-phone-vibrate motion-reduce:animate-none" />Call Us</a>
             </Button>
           </div>
 
@@ -86,9 +86,10 @@ export function Header() {
               ))}
               <div className="pt-2 px-4">
                 <Button asChild variant="hero" className="w-full">
-                  <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
-                    Get a Free Consultation
-                  </Link>
+                  <a href="tel:+251911517680" onClick={() => setMobileMenuOpen(false)}>
+                    <Phone className="w-4 h-4 animate-phone-vibrate motion-reduce:animate-none" />
+                    Call Us
+                  </a>
                 </Button>
               </div>
             </div>

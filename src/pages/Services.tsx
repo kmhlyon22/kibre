@@ -5,6 +5,7 @@ import {
   Database, 
   Globe, 
   Smartphone, 
+  Phone,
   ArrowRight, 
   CheckCircle2,
   Shield,
@@ -234,9 +235,9 @@ export default function Services() {
               for your specific situation—no pressure, no obligations.
             </p>
             <Button asChild variant="hero" size="xl" className="hover:scale-105 transition-transform">
-              <a href="https://united_kmh.t.me" target="_blank" rel="noopener noreferrer">
-                Get a Free Consultation
-                <ArrowRight className="w-5 h-5" />
+              <a href="tel:+251911517680">
+                <Phone className="w-5 h-5 animate-phone-vibrate motion-reduce:animate-none" />
+                Call Us
               </a>
             </Button>
           </div>
