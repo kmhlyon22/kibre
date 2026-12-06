@@ -1,4 +1,4 @@
-export const completedProjects = 30;
+import { completedProjects } from "@/data/business-stats";
 
 const stats = [
   { value: `${completedProjects}+`, label: "Projects Completed" },

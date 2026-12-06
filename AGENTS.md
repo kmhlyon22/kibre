@@ -1,4 +1,5 @@
 # Architecture rules
+- Use the shared business-statistics data for completed-project totals; portfolio length represents showcased work, not the business total.
 - Use one shared project-card component on Home and Projects so presentation and project actions remain consistent.
 - Keep page-specific banner styling separate from shared hero styling to avoid changing other pages unintentionally.
 - Keep public search metadata and sitemap paths in one shared registry; route-level Helmet tags use self-referencing canonicals so pages retain their own search identity.

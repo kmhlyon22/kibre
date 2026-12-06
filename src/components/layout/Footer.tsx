@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, MessageCircle, MapPin } from "lucide-react";
 import logo from "@/assets/united-tech-logo.webp";
 import { ventures } from "@/data/ventures";
+import { completedProjects } from "@/data/business-stats";
 import worldMap from "@/assets/illustrations/world-map-golden.webp";
 
 const navigation = {
@@ -138,7 +139,7 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-6">
               <span className="text-sm text-primary-foreground/70 font-medium">
-                7 Completed Projects
+                {completedProjects}+ Projects Completed
               </span>
             </div>
           </div>
