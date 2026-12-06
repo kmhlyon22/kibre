@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { getPageSeo, ORGANIZATION_ID, SITE_URL } from "@/data/seo";
 import { serviceDetails, ServiceSlug } from "@/data/service-details";
 import { getVentureByPath } from "@/data/ventures";
+import { getServiceFaqSchema } from "@/data/service-faqs";
 
 export function PageSeo() {
   const { pathname } = useLocation();
@@ -11,6 +12,7 @@ export function PageSeo() {
   const service = Object.prototype.hasOwnProperty.call(serviceDetails, slug)
     ? serviceDetails[slug as ServiceSlug] : undefined;
   const venture = getVentureByPath(page.path);
+  const faqSchema = page.canonical ? getServiceFaqSchema(slug, page.canonical) : undefined;
   const schema = page.indexable ? {
     "@context": "https://schema.org",
     "@graph": [
@@ -44,6 +46,7 @@ export function PageSeo() {
         ],
         url: page.canonical,
       }] : []),
+      ...(faqSchema ? [faqSchema] : []),
       ...(venture ? [{
         "@type": "SoftwareApplication",
         "@id": `${page.canonical}#product`,

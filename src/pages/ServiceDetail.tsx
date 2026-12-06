@@ -7,6 +7,8 @@ import { SectionEyebrow } from "@/components/ui/section-eyebrow";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectVideoDialog } from "@/components/projects/ProjectVideoDialog";
 import { serviceDetails, ServiceSlug } from "@/data/service-details";
+import { getServiceFaqs } from "@/data/service-faqs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { projects } from "@/data/projects";
 import { getVenturesForService } from "@/data/ventures";
 import { VentureSpotlight } from "@/components/ventures/VentureSpotlight";
@@ -19,6 +21,7 @@ const images = { websites: websiteImage, erp: erpImage, apps: appImage };
 export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const service = serviceDetails[slug];
+  const faqs = getServiceFaqs(slug);
   const examples = projects.filter(project => (service.projectIds as readonly number[]).includes(project.id));
 
   return (
@@ -65,6 +68,22 @@ export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
           </div>
         </div>
       </section>
+      {faqs.length > 0 && (
+        <section aria-labelledby="service-faq-heading" className="py-16 lg:py-24 bg-background">
+          <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
+            <SectionEyebrow>Common questions</SectionEyebrow>
+            <h2 id="service-faq-heading" className="text-3xl font-bold text-heading mb-8">Frequently asked questions</h2>
+            <Accordion type="single" collapsible className="border-t border-border">
+              {faqs.map((faq, index) => (
+                <AccordionItem key={faq.question} value={`faq-${index}`}>
+                  <AccordionTrigger className="text-left text-heading text-base md:text-lg gap-4 py-6">{faq.question}</AccordionTrigger>
+                  <AccordionContent className="text-base text-muted-foreground leading-relaxed pr-20 sm:pr-6 pb-6">{faq.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+      )}
       <section className="py-16 lg:py-24 bg-background">
         <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
           <h2 className="text-3xl font-bold text-heading mb-5">Plan your project with our Addis Ababa team</h2>
