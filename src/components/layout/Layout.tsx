@@ -3,6 +3,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { useScroll } from "@/hooks/use-scroll";
 import { FloatingWhatsAppButton } from "@/components/ui/floating-whatsapp-button";
+import { FloatingCallButton } from "@/components/ui/floating-call-button";
 
 interface LayoutProps {
   children: ReactNode;
@@ -72,6 +73,7 @@ export function Layout({ children }: LayoutProps) {
       <Header />
       <main className="flex-1 pt-20 relative z-10">{children}</main>
       <Footer />
+      <FloatingCallButton />
       <FloatingWhatsAppButton />
     </div>
   );
