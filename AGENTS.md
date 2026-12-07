@@ -1,4 +1,5 @@
 # Architecture rules
+- Keep mobile client-logo motion in a CSS-only seamless duplicated track; reduced-motion visitors get all logos in a static grid to avoid forced animation.
 - Reference optimized hero and footer media through asset pointers; keep the static hero preload URL identical to the rendered image URL to avoid duplicate downloads.
 - Resolve imported CDN pointers with assetUrl; the local-media Vite plugin bundles active images into deployment output so external hosting needs no Lovable runtime proxy.
 - Use the shared business-statistics data for completed-project totals; portfolio length represents showcased work, not the business total.

@@ -1,5 +1,7 @@
 import { SectionEyebrow } from "@/components/ui/section-eyebrow";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 // Import client logos
 import uconLogo from "@/assets/clients/ucon-logo-new.webp";
@@ -29,14 +31,7 @@ const clients = [
 ];
 
 export function ClientsSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % clients.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
+  const [paused, setPaused] = useState(false);
 
   return (
     <section className="py-16 lg:py-20 bg-secondary/30">
@@ -68,40 +63,32 @@ export function ClientsSection() {
           ))}
         </div>
 
-        {/* Mobile: Slideshow */}
-        <div className="md:hidden relative overflow-hidden">
-          <div
-            className="flex transition-transform duration-500 ease-in-out"
-            style={{ transform: `translateX(-${currentIndex * 100}%)` }}
-          >
-            {clients.map((client) => (
-              <div
-                key={client.id}
-                className="min-w-full flex justify-center items-center"
-              >
-                <img loading="lazy" decoding="async"
-                  src={client.logo}
-                  alt={client.name}
-                  className="h-24 max-w-[200px] w-auto object-contain"
-                />
-              </div>
-            ))}
+        {/* Mobile: two identical groups create a seamless loop. */}
+        <div className="md:hidden">
+          <div className="client-marquee overflow-hidden" role="region" aria-label="Our clients">
+            <div className={`client-marquee-track${paused ? " client-marquee-paused" : ""}`}>
+              {[0, 1].map((copy) => (
+                <div key={copy} className="client-marquee-group" aria-hidden={copy === 1 ? true : undefined}>
+                  {clients.map((client) => (
+                    <div key={client.id} className="client-marquee-logo">
+                      <img loading="lazy" decoding="async"
+                        src={client.logo}
+                        alt={copy === 0 ? client.name : ""}
+                        className="h-16 w-full object-contain"
+                        width={120} height={64}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
-
-          {/* Dots indicator */}
-          <div className="flex justify-center gap-2 mt-6">
-            {clients.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  index === currentIndex
-                    ? "bg-primary w-6"
-                    : "bg-primary/30"
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
+          <div className="flex justify-center mt-4 motion-reduce:hidden">
+            <Button variant="ghost" size="icon" onClick={() => setPaused((value) => !value)}
+              aria-label={paused ? "Resume client logos" : "Pause client logos"}
+              title={paused ? "Resume client logos" : "Pause client logos"}>
+              {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            </Button>
           </div>
         </div>
       </div>

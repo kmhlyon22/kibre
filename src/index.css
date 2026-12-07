@@ -271,6 +271,39 @@
 }
 
 /* Floating particles animations */
+@keyframes client-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: client-marquee 18s linear infinite;
+}
+.client-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+}
+.client-marquee-logo {
+  width: clamp(80px, 23vw, 128px);
+  flex-shrink: 0;
+}
+.client-marquee-paused { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track { width: 100%; animation: none; }
+  .client-marquee-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-right: 0;
+  }
+  .client-marquee-group[aria-hidden="true"] { display: none; }
+  .client-marquee-logo { width: 100%; }
+}
+
 @keyframes floatParticle {
   0%, 100% {
     transform: translate(0, 0) scale(1);
