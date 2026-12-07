@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
@@ -16,7 +17,7 @@ import websiteImage from "@/assets/illustrations/services-hero.webp";
 import erpImage from "@/assets/illustrations/connected-erp-hero-optimized.webp.asset.json";
 import appImage from "@/assets/illustrations/projects-hero.webp";
 
-const images = { websites: websiteImage, erp: erpImage.url, apps: appImage };
+const images = { websites: websiteImage, erp: assetUrl(erpImage), apps: appImage };
 
 export default function ServiceDetail({ slug }: { slug: ServiceSlug }) {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);

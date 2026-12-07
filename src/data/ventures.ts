@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import alulaImage from "@/assets/ventures/alula-gms.webp.asset.json";
 import type { ServiceSlug } from "@/data/service-details";
 
@@ -64,7 +65,7 @@ export const ventures: Venture[] = [
     },
     url: "https://alulagms.com",
     linkLabel: "Visit ALULA Gym Management System",
-    image: alulaImage.url,
+    image: assetUrl(alulaImage),
     imageAlt: "ALULA Gym Management System homepage with its front-desk fingerprint check-in workspace",
   },
 ];

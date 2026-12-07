@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Phone } from "lucide-react";
@@ -50,7 +51,7 @@ export function HeroSection() {
                     {/* Visual */}
                     <div>
                         <img fetchPriority="high" loading="eager" decoding="async" width={1000} height={760}
-                            src={dashboardVisual.url}
+                            src={assetUrl(dashboardVisual)}
                             alt="Connected ERP platform with inventory, analytics, mobile, website and cloud systems"
                             className="relative w-full max-w-sm sm:max-w-lg lg:max-w-none mx-auto"
                         />

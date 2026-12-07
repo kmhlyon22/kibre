@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Optimize portfolio thumbnails and bundle pointer-backed images during deployment so Vercel serves them locally; verify all image paths.
 - [x] Compress the home hero and footer map, preload the hero, and verify image delivery on desktop and phone.
 - [x] Remove Why Choose United Tech and the Home process illustration; show 25 Google reviews and the supplied United Construction review image.
 - [x] Add Website and ERP FAQs with matching FAQPage schema and verify both pages.

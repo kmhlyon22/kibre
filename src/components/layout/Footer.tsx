@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import { Link } from "react-router-dom";
 import { Mail, MessageCircle, MapPin } from "lucide-react";
 import logo from "@/assets/united-tech-logo.webp";
@@ -25,7 +26,7 @@ export function Footer() {
       {/* Golden world map background */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
         <img
-          src={worldMap.url}
+          src={assetUrl(worldMap)}
           alt=""
           loading="lazy"
           decoding="async"
